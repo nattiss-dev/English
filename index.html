@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2→C1 Professional English — 1 Month Plan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0f0f;--surface:#1a1a1a;--card:#1e1e1e;--border:#2a2a2a;
+  --text:#f0f0f0;--muted:#777;--muted2:#555;
+  --accent:#7c6dfa;--accent2:#a99fff;
+  --success:#22c55e;--danger:#ef4444;--warning:#f59e0b;
+  --r:12px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:480px;margin:0 auto}
+
+/* HEADER */
+.hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.hdr-title{font-size:1rem;font-weight:700;letter-spacing:-.3px}
+.hdr-title span{color:var(--accent2)}
+.badge{font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--accent);color:#fff}
+
+/* TABS */
+.tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:70px;padding:.6rem .3rem;font-size:.72rem;font-weight:500;text-align:center;cursor:pointer;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.tab.active{color:var(--accent2);border-bottom-color:var(--accent)}
+.tab-icon{display:block;font-size:1.1rem;margin-bottom:1px}
+
+/* SCREENS */
+.screen{display:none;padding:1rem;animation:fadeIn .2s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-bottom:.85rem}
+.card-label{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:.6rem}
+
+/* TYPOGRAPHY */
+.section-label{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:1.1rem 0 .5rem}
+h2{font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
+p{font-size:.9rem;line-height:1.65;color:#ccc}
+
+/* BUTTONS */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:.65rem 1.1rem;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;border:none;transition:all .15s;width:100%;margin-top:.6rem}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:active{opacity:.8}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:active{background:var(--surface)}
+.btn-success{background:var(--success);color:#fff}
+.btn-row{display:flex;gap:8px;margin-top:.6rem}
+.btn-row .btn{margin-top:0}
+
+/* OPTIONS */
+.options{display:flex;flex-direction:column;gap:7px;margin-top:.85rem}
+.option{padding:.8rem 1rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:.9rem;text-align:left;color:var(--text);transition:all .15s;line-height:1.4}
+.option:active{opacity:.7}
+.option.correct{border-color:var(--success);background:#16301d;color:#4ade80}
+.option.wrong{border-color:var(--danger);background:#2d1515;color:#f87171}
+.option.disabled{pointer-events:none}
+
+/* FEEDBACK */
+.feedback{padding:.7rem 1rem;border-radius:8px;font-size:.87rem;margin-top:.7rem;display:none;line-height:1.5}
+.feedback.show{display:block}
+.feedback.ok{background:#16301d;color:#4ade80;border:1px solid var(--success)}
+.feedback.bad{background:#2d1515;color:#f87171;border:1px solid var(--danger)}
+.feedback.info{background:#1a1f35;color:#93c5fd;border:1px solid #3b5bdb}
+
+/* FILL INPUT */
+.fill-input{width:100%;padding:.7rem .9rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.92rem;outline:none;transition:border-color .2s;margin-top:.5rem}
+.fill-input:focus{border-color:var(--accent)}
+.fill-input.correct{border-color:var(--success);background:#16301d}
+.fill-input.wrong{border-color:var(--danger);background:#2d1515}
+
+/* PROGRESS */
+.bar-wrap{background:var(--surface);border-radius:20px;height:7px;overflow:hidden;margin:.4rem 0}
+.bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px;transition:width .5s ease}
+.stats-row{display:flex;gap:8px;margin-bottom:.85rem}
+.stat-box{flex:1;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.7rem;text-align:center}
+.stat-num{font-size:1.4rem;font-weight:700}
+.stat-label{font-size:.68rem;color:var(--muted);margin-top:1px}
+
+/* WEEK/DAY GRID */
+.week-block{margin-bottom:1rem}
+.week-title{font-size:.8rem;font-weight:700;color:var(--accent2);margin-bottom:.5rem;display:flex;align-items:center;gap:6px}
+.week-theme{font-size:.72rem;color:var(--muted);font-weight:400}
+.day-row{display:flex;flex-direction:column;gap:6px}
+.day-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;display:flex;align-items:center;gap:10px;cursor:pointer;transition:border-color .15s}
+.day-card:active{border-color:var(--accent)}
+.day-card.done{border-color:#16531d;background:#0f2016}
+.day-card.active-day{border-color:var(--accent);background:#1a1730}
+.day-dot{width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;color:var(--muted)}
+.day-dot.done{background:#16531d;border-color:var(--success);color:var(--success)}
+.day-dot.active-day{background:var(--accent);border-color:var(--accent);color:#fff}
+.day-info{flex:1;min-width:0}
+.day-name{font-size:.85rem;font-weight:600;margin-bottom:1px}
+.day-sub{font-size:.72rem;color:var(--muted)}
+.day-time{font-size:.7rem;color:var(--muted2);flex-shrink:0}
+
+/* SESSION */
+.session-hdr{text-align:center;padding:1.2rem 0 .8rem}
+.session-hdr h2{font-size:1.1rem}
+.session-hdr p{font-size:.82rem;color:var(--muted);margin-top:.25rem}
+.progress-steps{display:flex;gap:4px;margin:.75rem 0}
+.step-dot{flex:1;height:4px;border-radius:2px;background:var(--border)}
+.step-dot.done{background:var(--success)}
+.step-dot.active{background:var(--accent)}
+.session-block{display:none}
+.session-block.active{display:block}
+.block-tag{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:3px 8px;border-radius:6px;margin-bottom:.75rem}
+.tag-vocab{background:#1e1830;color:var(--accent2);border:1px solid var(--accent)}
+.tag-grammar{background:#1a2810;color:#86efac;border:1px solid var(--success)}
+.tag-listening{background:#1f1a10;color:#fde68a;border:1px solid var(--warning)}
+.tag-speaking{background:#1f1010;color:#fca5a5;border:1px solid var(--danger)}
+.timer-bar-wrap{background:var(--surface);border-radius:20px;height:4px;overflow:hidden;margin-bottom:1rem}
+.timer-bar{height:100%;background:var(--warning);border-radius:20px;transition:width 1s linear}
+.session-nav{display:flex;gap:8px;margin-top:.5rem}
+.session-nav .btn{margin-top:0}
+
+/* PHRASE CARD */
+.phrase-big{font-size:1.1rem;font-weight:700;color:var(--accent2);margin-bottom:.3rem;line-height:1.3}
+.phrase-context{font-size:.8rem;color:var(--muted);margin-bottom:.6rem}
+.phrase-def{font-size:.9rem;line-height:1.6;margin-bottom:.5rem}
+.phrase-ex{font-size:.85rem;color:var(--muted);font-style:italic;border-left:3px solid var(--accent);padding-left:.7rem;line-height:1.5}
+
+/* SPEAKING */
+.speaking-prompt{font-size:1rem;font-weight:600;line-height:1.5;margin-bottom:.75rem;padding:1rem;background:var(--surface);border-radius:8px;border-left:3px solid var(--danger)}
+.speaking-tips{display:flex;flex-direction:column;gap:6px;margin-top:.75rem}
+.tip-item{font-size:.82rem;color:#ccc;padding:.5rem .75rem;background:var(--surface);border-radius:6px;line-height:1.4}
+
+/* PILL TAGS */
+.pill{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text);margin:2px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-title">Professional <span>English</span></div>
+  <span class="badge" id="levelBadge">B2→C1</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showScreen('plan')"><span class="tab-icon">📅</span>Plan</button>
+  <button class="tab" onclick="showScreen('session')"><span class="tab-icon">▶️</span>Today</button>
+  <button class="tab" onclick="showScreen('phrasebook')"><span class="tab-icon">💼</span>Phrases</button>
+  <button class="tab" onclick="showScreen('progress')"><span class="tab-icon">📊</span>Progress</button>
+</div>
+
+<!-- PLAN -->
+<div id="plan" class="screen active">
+  <p class="section-label">Your 1-month plan</p>
+  <div id="weekGrid"></div>
+</div>
+
+<!-- SESSION -->
+<div id="session" class="screen">
+  <div class="session-hdr">
+    <h2 id="sessTitle">Select a day to start</h2>
+    <p id="sessSubtitle">Choose from the Plan tab</p>
+  </div>
+  <div class="progress-steps" id="stepDots"></div>
+  <div id="sessionContent">
+    <div class="card" style="text-align:center;padding:2rem">
+      <div style="font-size:2.5rem;margin-bottom:.75rem">📅</div>
+      <p style="color:var(--muted)">Go to the Plan tab and tap a day to start your session.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PHRASEBOOK -->
+<div id="phrasebook" class="screen">
+  <p class="section-label">Professional phrases</p>
+  <div id="phraseFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.85rem"></div>
+  <div id="phraseList"></div>
+</div>
+
+<!-- PROGRESS -->
+<div id="progress" class="screen">
+  <p class="section-label">Your progress</p>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num" id="pDone">0</div><div class="stat-label">Days done</div></div>
+    <div class="stat-box"><div class="stat-num" id="pStreak">0</div><div class="stat-label">🔥 Streak</div></div>
+    <div class="stat-box"><div class="stat-num" id="pAcc">—</div><div class="stat-label">Accuracy</div></div>
+  </div>
+  <div class="bar-wrap"><div class="bar" id="pBar" style="width:0%"></div></div>
+  <p style="font-size:.78rem;color:var(--muted);margin-bottom:1rem">Overall plan: <span id="pPct">0</span>% complete</p>
+  <div class="card">
+    <div class="card-label">Weekly breakdown</div>
+    <div id="weekProgress"></div>
+  </div>
+  <div class="card">
+    <div class="card-label">Skills trained</div>
+    <div id="skillBreakdown"></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════
+
+const PLAN = [
+  {
+    week:1, theme:"Meetings & Discussions",
+    days:[
+      {
+        day:1, label:"Mon", name:"Opening Meetings",
+        blocks:[
+          {type:"vocab", title:"Meeting vocabulary", items:[
+            {phrase:"To table an item",def:"To postpone discussing something (UK) / To put on the agenda (US).",ex:"Can we table the budget discussion until next week?"},
+            {phrase:"To take the floor",def:"To start speaking in a formal meeting.",ex:"The CEO took the floor to address the restructuring."},
+            {phrase:"Consensus",def:"General agreement among a group.",ex:"We reached a consensus on the new policy."},
+          ]},
+          {type:"grammar", title:"Formal suggestions", items:[
+            {sentence:"I'd like to ______ (propose) that we postpone the vote.", answer:"propose", hint:"Infinitive after 'I'd like to'",
+            explain:"Use 'I'd like to propose/suggest/recommend' for formal suggestions in meetings."},
+            {sentence:"Perhaps we ______ (should consider) alternative approaches?", answer:"should consider", hint:"Modal + bare infinitive",
+            explain:"'Should consider' is softer than 'must' — ideal for professional suggestions."},
+          ]},
+          {type:"listening", title:"Listening: Meeting phrases", script:"Listen to this phrase and choose what it means.\n\n🔊 'Let's circle back to that point later.'",
+            q:"What does this phrase mean?",
+            opts:["End the meeting","Return to that topic another time","Disagree with someone","Ask for clarification"],correct:1,
+            explain:"'Circle back' is a common business phrase meaning to return to a topic later."},
+          {type:"speaking", title:"Speaking practice", prompt:"You're chairing a meeting. How do you:\n1. Welcome everyone\n2. State the agenda\n3. Ask someone to present",
+            tips:["Start with: 'Good morning everyone, thank you for joining.'","State agenda: 'Today we'll be covering three main points...'","Hand over: 'I'll now hand over to [name] who will walk us through...'"]},
+        ]
+      },
+      {
+        day:2, label:"Tue", name:"Expressing Opinions",
+        blocks:[
+          {type:"vocab", title:"Opinion language", items:[
+            {phrase:"From my perspective",def:"Formal way to introduce your point of view.",ex:"From my perspective, the risks outweigh the benefits."},
+            {phrase:"I'd argue that",def:"Used to put forward an argument confidently.",ex:"I'd argue that remote work increases productivity."},
+            {phrase:"To a certain extent",def:"Partly but not completely.",ex:"To a certain extent, I agree with your analysis."},
+          ]},
+          {type:"grammar", title:"Hedging language", items:[
+            {sentence:"The results ______ (tend to) suggest a positive trend.", answer:"tend to", hint:"Hedging: 'tend to' softens the claim",
+            explain:"Hedging language (tend to, appear to, seem to) makes claims more cautious — essential in professional communication."},
+            {sentence:"It ______ (would appear) that costs are rising.", answer:"would appear", hint:"Formal hedge: 'it would appear that'",
+            explain:"'It would appear that' is very common in formal business reports and presentations."},
+          ]},
+          {type:"listening", title:"Listening: Agreeing & disagreeing", script:"🔊 'That's a valid point, however I'm not entirely convinced by the figures.'",
+            q:"What is the speaker doing?",
+            opts:["Agreeing completely","Rejecting the idea rudely","Partially agreeing but expressing doubt","Changing the subject"],correct:2,
+            explain:"The speaker acknowledges the point ('valid point') but expresses partial disagreement ('not entirely convinced')."},
+          {type:"speaking", title:"Speaking practice", prompt:"Respond to this statement in a meeting:\n\n'I think we should cut the marketing budget by 30%.'\n\nExpress partial disagreement professionally.",
+            tips:["Acknowledge: 'I see where you're coming from, however...'","Counter: 'The data suggests that marketing ROI is actually...'","Suggest: 'Perhaps a more moderate reduction of 10-15% would...'"]},
+        ]
+      },
+      {
+        day:3, label:"Wed", name:"Making Decisions",
+        blocks:[
+          {type:"vocab", title:"Decision-making language", items:[
+            {phrase:"To weigh up the options",def:"To carefully consider different choices.",ex:"We need to weigh up the options before committing."},
+            {phrase:"A viable alternative",def:"A practical and workable choice.",ex:"Working from home is a viable alternative for this team."},
+            {phrase:"To reach a resolution",def:"To find an agreed solution.",ex:"After an hour of debate, we finally reached a resolution."},
+          ]},
+          {type:"grammar", title:"Conditionals in business", items:[
+            {sentence:"______ (Should) you require further information, please don't hesitate to contact us.", answer:"Should", hint:"Inversion of 'If you should...' → 'Should you...'",
+            explain:"'Should you...' is a formal inversion used in business emails and letters instead of 'If you should...'"},
+            {sentence:"Had we ______ (invest) earlier, we would be in a stronger position now.", answer:"invested", hint:"Mixed conditional: Had + past perfect",
+            explain:"'Had we invested' is an inversion of 'If we had invested' — very formal and impressive at C1."},
+          ]},
+          {type:"listening", title:"Listening: Action points", script:"🔊 'Right, so to summarise: Sarah will follow up on the client proposal by Thursday, and we'll reconvene next Monday to review progress.'",
+            q:"What will happen on Monday?",
+            opts:["Sign the proposal","Send emails to clients","Review the progress made","Present to the board"],correct:2,
+            explain:"'Reconvene to review progress' means meet again to check what has been achieved."},
+          {type:"speaking", title:"Speaking practice", prompt:"Summarise a meeting decision:\n\nThe team decided to launch the new product in Q3, assign budget of €50k, and review in 6 weeks.",
+            tips:["'So, to summarise the key decisions...'","'It was agreed that we would...'","'The next steps are: firstly... secondly... finally...'"]},
+        ]
+      },
+      {
+        day:4, label:"Thu", name:"Negotiation",
+        blocks:[
+          {type:"vocab", title:"Negotiation phrases", items:[
+            {phrase:"To come to a compromise",def:"To reach an agreement where both sides give something up.",ex:"After hours of talks, both parties came to a compromise."},
+            {phrase:"A sticking point",def:"An issue that is preventing agreement.",ex:"Delivery times remain the main sticking point."},
+            {phrase:"Mutually beneficial",def:"Advantageous for both sides.",ex:"We're looking for a mutually beneficial arrangement."},
+          ]},
+          {type:"grammar", title:"Polite requests & conditions", items:[
+            {sentence:"We would be prepared to lower the price ______ (provided) you increase the order.", answer:"provided", hint:"Conditional: 'provided (that)' = if and only if",
+            explain:"'Provided (that)' is more formal than 'if' — common in negotiations and contracts."},
+            {sentence:"______ (Were) the timeline to be extended, we could accommodate your request.", answer:"Were", hint:"Subjunctive inversion: Were + subject + infinitive",
+            explain:"'Were the timeline to be extended' is a very formal C1 structure. = 'If the timeline were extended...'"},
+          ]},
+          {type:"listening", title:"Listening: Negotiation tactics", script:"🔊 'I appreciate your position, but I'm afraid that falls outside our budget parameters. Is there any flexibility on your end?'",
+            q:"What is the speaker trying to do?",
+            opts:["Accept the deal","End negotiations","Reject firmly and ask for flexibility","Agree to the budget"],correct:2,
+            explain:"The speaker politely declines ('outside our budget') but keeps negotiating ('is there flexibility?')."},
+          {type:"speaking", title:"Speaking practice", prompt:"Practice this negotiation scenario:\n\nA supplier wants €100/unit. Your budget is €80. Negotiate a deal.",
+            tips:["Open: 'We're very interested in working with you, however...'","Counter: 'Our budget allows for €80 per unit. Could you meet us at that figure?'","Offer: 'We could commit to a larger volume if the price were more competitive.'"]},
+        ]
+      },
+      {
+        day:5, label:"Fri", name:"Week 1 Review",
+        blocks:[
+          {type:"vocab", title:"Quick vocab review", items:[
+            {phrase:"Consensus",def:"General agreement.",ex:"The board reached a consensus."},
+            {phrase:"Viable",def:"Practical and workable.",ex:"Is this a viable strategy?"},
+            {phrase:"Sticking point",def:"Issue blocking agreement.",ex:"Price is the main sticking point."},
+          ]},
+          {type:"grammar", title:"Mixed review", items:[
+            {sentence:"______ you need any assistance, please contact our support team.", answer:"Should", hint:"Formal conditional inversion",explain:"'Should you need' = 'If you need' — formal business style."},
+            {sentence:"We would be willing to extend the deadline, ______ (provided) both teams agree.", answer:"provided", hint:"Formal conditional",explain:"'Provided' is more formal than 'if' in business contexts."},
+          ]},
+          {type:"listening", title:"Week 1 challenge", script:"🔊 'Following our productive discussion, I'd like to table the issue of resource allocation and suggest we establish a working group to address the sticking points raised by the finance team.'",
+            q:"What does the speaker want to do with the resource allocation issue?",
+            opts:["Resolve it now","Postpone it for later","Ignore it completely","Delegate it to finance"],correct:1,
+            explain:"'Table' in British English means to postpone/defer. The speaker wants to deal with it later."},
+          {type:"speaking", title:"Consolidation speaking", prompt:"In 2 minutes, describe a meeting or work decision you've been involved in recently. Use at least 3 phrases from this week.",
+            tips:["Vocab to use: 'reached a consensus', 'viable alternative', 'sticking point'","Structures: 'I'd argue that...', 'From my perspective...'","Tip: Record yourself and listen back!"]},
+        ]
+      },
+    ]
+  },
+  {
+    week:2, theme:"Emails & Written Communication",
+    days:[
+      {day:6,label:"Mon",name:"Formal Emails",blocks:[
+        {type:"vocab",title:"Email vocabulary",items:[
+          {phrase:"I am writing with regard to",def:"Formal phrase to introduce the email's purpose.",ex:"I am writing with regard to your recent enquiry."},
+          {phrase:"As per your request",def:"In accordance with what you asked for.",ex:"As per your request, I have attached the report."},
+          {phrase:"I would be grateful if",def:"Polite formal request structure.",ex:"I would be grateful if you could confirm by Friday."},
+        ]},
+        {type:"grammar",title:"Formal register",items:[
+          {sentence:"______ (Further) to our conversation yesterday, I am writing to confirm the details.", answer:"Further", hint:"'Further to' = following / regarding",explain:"'Further to' is a very formal phrase used to refer back to previous communication."},
+          {sentence:"Please do not ______ (hesitate) to contact me if you require further information.", answer:"hesitate", hint:"Fixed phrase: 'do not hesitate to + infinitive'",explain:"'Do not hesitate to...' is a standard closing phrase in formal business emails."},
+        ]},
+        {type:"listening",title:"Email tone",script:"🔊 Read this email opening: 'Hey! Wanted to quickly touch base re: the thing we discussed. Can you sort it ASAP? Cheers'",
+          q:"This email is inappropriate for a professional context because:",
+          opts:["It is too long","It uses informal language and vague references","It doesn't have a subject line","It is written in the wrong format"],correct:1,
+          explain:"'Hey', 'thing', 'sort it', 'ASAP' and 'Cheers' are all too informal. Professional emails need formal vocabulary and clear references."},
+        {type:"speaking",title:"Email to speech",prompt:"Convert this email into a spoken voicemail message:\n\n'I am writing to follow up on the proposal submitted last week. Could you confirm receipt and advise on next steps?'",
+          tips:["Start: 'Hi [name], this is [your name] calling from...'","Keep it concise: one purpose per message","End: 'Please call me back on... Thank you.'"]},
+      ]},
+      {day:7,label:"Tue",name:"Reports & Proposals",blocks:[
+        {type:"vocab",title:"Report language",items:[
+          {phrase:"The data indicates",def:"Formal way to reference evidence.",ex:"The data indicates a 15% increase in sales."},
+          {phrase:"It is recommended that",def:"Formal recommendation structure.",ex:"It is recommended that the team conduct further research."},
+          {phrase:"Notwithstanding",def:"Despite; in spite of (very formal).",ex:"Notwithstanding the challenges, results exceeded expectations."},
+        ]},
+        {type:"grammar",title:"Passive for reports",items:[
+          {sentence:"The findings ______ (analyse) and a report ______ (compile) by the end of Q2.", answer:"will be analysed", hint:"Future passive: will + be + past participle",explain:"Passive voice is preferred in formal reports as it sounds more objective and impersonal."},
+          {sentence:"It ______ (note) that expenditure has exceeded the allocated budget.", answer:"should be noted", hint:"It + passive modal: 'it should be noted'",explain:"'It should be noted that' is a very useful phrase for drawing attention to important information in reports."},
+        ]},
+        {type:"listening",title:"Report phrases",script:"🔊 'The analysis reveals that, notwithstanding a challenging market environment, the company has maintained its market share. It is therefore recommended that the current strategy be retained for the next financial year.'",
+          q:"What does the report recommend?",
+          opts:["Change the strategy immediately","Conduct more market research","Keep the current strategy","Reduce market share targets"],correct:2,
+          explain:"'It is recommended that the current strategy be retained' clearly means: keep the existing strategy."},
+        {type:"speaking",title:"Present a finding",prompt:"Present this data point in 60 seconds:\n\n'Customer satisfaction dropped 8% in Q3 but recovered by 12% in Q4 following new service training.'",
+          tips:["'The data reveals that customer satisfaction declined by 8% in Q3...'","'However, following the implementation of..., we saw a recovery of...'","'This would suggest that staff training has had a measurable positive impact.'"]},
+      ]},
+      {day:8,label:"Wed",name:"Handling Complaints",blocks:[
+        {type:"vocab",title:"Complaint vocabulary",items:[
+          {phrase:"To rectify the situation",def:"To fix a problem or correct an error.",ex:"We will do everything in our power to rectify the situation."},
+          {phrase:"Inconvenience caused",def:"Fixed phrase used in apologies.",ex:"We sincerely apologise for any inconvenience caused."},
+          {phrase:"To make amends",def:"To do something to compensate for a mistake.",ex:"We would like to make amends by offering a full refund."},
+        ]},
+        {type:"grammar",title:"Apologising formally",items:[
+          {sentence:"We ______ (sincerely apologise) for the delay in processing your order.", answer:"sincerely apologise", hint:"Adverb + verb for emphasis in formal apologies",explain:"'Sincerely apologise' (not 'sorry') is the formal register. Adverbs like 'sincerely' and 'greatly' add weight."},
+          {sentence:"______ (Rest assured) that this matter will be investigated as a matter of priority.", answer:"Rest assured", hint:"Fixed phrase for reassurance: 'Rest assured that...'",explain:"'Rest assured that' is a powerful reassurance phrase in complaint responses."},
+        ]},
+        {type:"listening",title:"Complaint response",script:"🔊 'Thank you for bringing this to our attention. We fully appreciate your frustration and take full responsibility for the error on our part. We are committed to resolving this promptly.'",
+          q:"Which element is NOT present in this response?",
+          opts:["Acknowledging the problem","Taking responsibility","Offering a refund","Promising a resolution"],correct:2,
+          explain:"The response acknowledges, takes responsibility and promises resolution — but does not specifically offer a refund."},
+        {type:"speaking",title:"Handle a complaint",prompt:"A client emails: their order arrived 2 weeks late and was damaged. Respond professionally in speech (as if leaving a voicemail).",
+          tips:["Acknowledge: 'I'm calling in response to your email regarding...'","Apologise: 'We sincerely apologise for the inconvenience caused...'","Action: 'We will immediately arrange a replacement and...'"]},
+      ]},
+      {day:9,label:"Thu",name:"Networking & Small Talk",blocks:[
+        {type:"vocab",title:"Networking language",items:[
+          {phrase:"To touch base",def:"To make brief contact with someone.",ex:"Let's touch base next week to discuss the proposal."},
+          {phrase:"To have a lot on one's plate",def:"To be very busy with many responsibilities.",ex:"I've had a lot on my plate lately with the merger."},
+          {phrase:"To pick someone's brain",def:"To get advice or information from someone.",ex:"Could I pick your brain about the new software?"},
+        ]},
+        {type:"grammar",title:"Question tags & check-ins",items:[
+          {sentence:"The conference was very informative, ______ (wasn't it)?", answer:"wasn't it", hint:"Positive statement → negative question tag",explain:"Question tags turn statements into conversational questions — great for small talk and networking."},
+          {sentence:"You've worked in this sector for quite some time, ______ (haven't you)?", answer:"haven't you", hint:"Present perfect → haven't you?",explain:"'Haven't you?' tags onto present perfect sentences to invite agreement and keep conversation flowing."},
+        ]},
+        {type:"listening",title:"Networking opener",script:"🔊 'I don't think we've been formally introduced — I'm Laura Chen, I head up the digital strategy team at Novex. I believe we may have some common ground in terms of market expansion.'",
+          q:"What is Laura doing?",
+          opts:["Ending a conversation","Introducing herself and finding a connection","Asking for a job","Complaining about her company"],correct:1,
+          explain:"Laura introduces herself, states her role, and immediately finds common ground — classic professional networking technique."},
+        {type:"speaking",title:"Networking practice",prompt:"You're at a professional conference. Introduce yourself to a stranger and find common ground.\n\nYou work in: marketing at a tech company.",
+          tips:["Intro: 'Hi, I don't think we've met — I'm [name], I work in marketing at...'","Connect: 'What brings you to the conference today?'","Bridge: 'That's interesting, we actually face similar challenges with...'"]},
+      ]},
+      {day:10,label:"Fri",name:"Week 2 Review",blocks:[
+        {type:"vocab",title:"Email & comms review",items:[
+          {phrase:"As per your request",def:"As you asked.",ex:"As per your request, please find the report attached."},
+          {phrase:"Notwithstanding",def:"Despite.",ex:"Notwithstanding the delay, the project was successful."},
+          {phrase:"To rectify",def:"To fix or correct.",ex:"We will rectify this immediately."},
+        ]},
+        {type:"grammar",title:"Formal writing review",items:[
+          {sentence:"______ (Further) to our telephone conversation, I am writing to confirm the agreed terms.", answer:"Further", hint:"Email opener phrase",explain:"'Further to' is a formal reference phrase for emails."},
+          {sentence:"It is ______ (recommended) that all staff complete the training by December.", answer:"recommended", hint:"Passive recommendation structure",explain:"'It is recommended that' + subjunctive/infinitive is standard in formal reports."},
+        ]},
+        {type:"listening",title:"Week 2 challenge",script:"🔊 'Further to our discussion, I wanted to touch base regarding the proposal. Notwithstanding the tight deadline, the team is confident we can deliver. Rest assured, we will keep you updated at every stage.'",
+          q:"What is the speaker's main message?",
+          opts:["The project is cancelled","They are uncertain about delivery","They are confident and will communicate regularly","The deadline has been extended"],correct:2,
+          explain:"'Confident we can deliver' + 'will keep you updated' = confidence and commitment to communication."},
+        {type:"speaking",title:"Week 2 consolidation",prompt:"Write and say a professional voicemail (60 seconds) to a client, referencing a proposal and asking for a follow-up call.",
+          tips:["Open: 'Good morning [name], this is [your name] calling from...'","Purpose: 'I'm calling further to the proposal I sent on Monday...'","CTA: 'I'd be grateful if you could call me back at your earliest convenience.'"]},
+      ]},
+    ]
+  },
+  {
+    week:3, theme:"Presentations & Public Speaking",
+    days:[
+      {day:11,label:"Mon",name:"Structuring a Presentation",blocks:[
+        {type:"vocab",title:"Presentation language",items:[
+          {phrase:"To outline the agenda",def:"To briefly describe what you will cover.",ex:"I'd like to begin by outlining today's agenda."},
+          {phrase:"To elaborate on",def:"To give more detail about something.",ex:"I'll elaborate on the financial implications shortly."},
+          {phrase:"Compelling",def:"Evoking interest; convincing.",ex:"She made a compelling case for the new strategy."},
+        ]},
+        {type:"grammar",title:"Signposting language",items:[
+          {sentence:"______ (Turning) now to the second point, I'd like to discuss market trends.", answer:"Turning", hint:"Signpost: 'Turning now to...' to move between sections",explain:"Signposting language (Turning to... / Moving on to... / With regard to...) helps listeners follow your structure."},
+          {sentence:"______ (As I mentioned) earlier, the data shows a consistent upward trend.", answer:"As I mentioned", hint:"Referring back: 'As I mentioned...'",explain:"'As I mentioned' links back to previous points — shows coherence and structure in presentations."},
+        ]},
+        {type:"listening",title:"Signpost phrases",script:"🔊 'So, to briefly recap what we've covered so far: we've looked at the market context, examined our current position, and identified three key opportunities. Now, let's turn to the question of implementation.'",
+          q:"What will the speaker discuss next?",
+          opts:["Market context","Current company position","How to put the plan into action","Key opportunities"],correct:2,
+          explain:"'Let's turn to implementation' signals the next topic is how to execute the plan."},
+        {type:"speaking",title:"Presentation opener",prompt:"Open a 2-minute presentation on:\n\n'The benefits of flexible working for our company'",
+          tips:["Hook: Start with a surprising statistic or question","Agenda: 'Today I'll be covering three main areas...'","Bridge: 'By the end of this presentation, you'll have a clear picture of...'"]},
+      ]},
+      {day:12,label:"Tue",name:"Engaging Your Audience",blocks:[
+        {type:"vocab",title:"Audience engagement",items:[
+          {phrase:"Rhetorical question",def:"A question asked for effect, not expecting an answer.",ex:"How many of us have experienced this problem firsthand?"},
+          {phrase:"To resonate with",def:"To have a meaningful effect on someone.",ex:"This message really resonated with the audience."},
+          {phrase:"To drive home a point",def:"To emphasise something so it is clearly understood.",ex:"The CEO used a striking analogy to drive home the point."},
+        ]},
+        {type:"grammar",title:"Emphasis structures",items:[
+          {sentence:"What ______ (make) this approach unique is its simplicity.", answer:"makes", hint:"Cleft sentence: 'What + verb + is...'",explain:"'What makes...' is a cleft structure that puts emphasis on the following information. Very useful in presentations."},
+          {sentence:"______ (Not only) does this save time, but it also reduces costs significantly.", answer:"Not only", hint:"Inversion for emphasis: 'Not only does...'",explain:"'Not only... but also' with inversion adds strong emphasis — a classic C1 structure for presentations."},
+        ]},
+        {type:"listening",title:"Engaging techniques",script:"🔊 'Imagine you've just discovered that 60% of your customers are unhappy. What would you do? This is exactly the situation we faced 18 months ago — and it's what led us to completely rethink our approach.'",
+          q:"What technique is the speaker using?",
+          opts:["Showing statistics only","Using a rhetorical question and personal story","Reading from a report","Asking the audience directly"],correct:1,
+          explain:"The speaker uses a rhetorical question ('What would you do?') and then a personal story — two powerful engagement techniques."},
+        {type:"speaking",title:"The 60-second pitch",prompt:"Deliver a 60-second pitch for one of these ideas:\n\n• A new internal communication tool\n• A company sustainability programme\n• A team training initiative",
+          tips:["Use a rhetorical question to open","Include: 'Not only does this... but it also...'","End with a clear call to action"]},
+      ]},
+      {day:13,label:"Wed",name:"Handling Questions",blocks:[
+        {type:"vocab",title:"Q&A language",items:[
+          {phrase:"That's a pertinent question",def:"That's a very relevant/important question.",ex:"That's a pertinent question — let me address it directly."},
+          {phrase:"To defer to",def:"To refer to someone else as having more authority or knowledge.",ex:"I'd like to defer to my colleague on that specific point."},
+          {phrase:"To be on the same page",def:"To have the same understanding of something.",ex:"I want to make sure we're all on the same page before we proceed."},
+        ]},
+        {type:"grammar",title:"Buying time language",items:[
+          {sentence:"That's ______ (an interesting) point — could you elaborate on what you mean by that?", answer:"an interesting", hint:"Stalling technique: acknowledge + ask for clarification",explain:"Acknowledging a question before answering gives you thinking time and shows you've listened carefully."},
+          {sentence:"______ (If I understand) you correctly, you're asking whether the budget includes training costs?", answer:"If I understand", hint:"Clarifying: 'If I understand you correctly...'",explain:"'If I understand you correctly' confirms your interpretation before answering — avoids misunderstandings."},
+        ]},
+        {type:"listening",title:"Difficult question response",script:"🔊 'That's a very pertinent question, and I want to give it the consideration it deserves. I don't have the exact figures to hand right now, but I can commit to following up with you directly by the end of the week.'",
+          q:"How does the speaker handle not knowing the answer?",
+          opts:["Makes up an answer","Ignores the question","Acknowledges it and promises to follow up","Defers to a colleague"],correct:2,
+          explain:"The speaker validates the question, admits they don't have the data, and commits to following up — the professional way to handle uncertainty."},
+        {type:"speaking",title:"Q&A practice",prompt:"Answer these challenging questions professionally:\n\n1. 'What's the ROI on this project?'\n2. 'Why wasn't this done earlier?'\n3. 'How does this compare to what our competitors are doing?'",
+          tips:["Buy time: 'That's a great question. Let me think about that for a moment...'","For unknowns: 'I don't have that data to hand, but I can follow up...'","For sensitive ones: 'I understand the concern — what I can say is...'"]},
+      ]},
+      {day:14,label:"Thu",name:"Data & Visuals",blocks:[
+        {type:"vocab",title:"Describing data",items:[
+          {phrase:"A sharp increase",def:"A sudden, significant rise.",ex:"We saw a sharp increase in user engagement in Q4."},
+          {phrase:"To plateau",def:"To reach a level and stop changing.",ex:"Growth has plateaued over the last two quarters."},
+          {phrase:"Marginal",def:"Very small; not significant.",ex:"There was only a marginal improvement in efficiency."},
+        ]},
+        {type:"grammar",title:"Describing trends",items:[
+          {sentence:"Sales ______ (increase) steadily over the past three years before ______ (level off) in Q4.", answer:"increased", hint:"Past simple for completed trend + before + gerund",explain:"Use past simple for completed trends. 'Before levelling off' shows a sequence of events."},
+          {sentence:"The graph ______ (show) a marked decline ______ (follow) the policy change.", answer:"shows", hint:"Present simple for describing visuals + 'following'",explain:"Use present simple when describing what a graph/chart shows. 'Following' means 'after'."},
+        ]},
+        {type:"listening",title:"Data presentation",script:"🔊 'As you can see from the graph, revenue grew steadily from January through August. There was then a sharp decline in September, which coincided with the product recall. However, by November we had begun to recover, and projections suggest we will return to pre-recall levels by Q1 next year.'",
+          q:"What caused the sharp decline?",
+          opts:["A competitor launch","Seasonal trends","A product recall","A change in pricing"],correct:2,
+          explain:"'Coincided with the product recall' tells us the decline happened at the same time as — and was caused by — the recall."},
+        {type:"speaking",title:"Describe a trend",prompt:"Describe this data trend out loud:\n\nWebsite traffic: Jan 10k → Jun 45k → Sep 30k → Dec 50k",
+          tips:["'The data shows a significant upward trend from January...'","'There was a notable dip in September, possibly due to...'","'By December, traffic had recovered and reached a new peak of...'"]},
+      ]},
+      {day:15,label:"Fri",name:"Week 3 Review",blocks:[
+        {type:"vocab",title:"Presentations review",items:[
+          {phrase:"Compelling",def:"Convincing and interesting.",ex:"A compelling argument."},
+          {phrase:"To resonate",def:"To have a meaningful impact.",ex:"This point really resonated."},
+          {phrase:"To plateau",def:"To stop growing.",ex:"Growth has plateaued."},
+        ]},
+        {type:"grammar",title:"Signposting review",items:[
+          {sentence:"______ (Not only) is this cost-effective, but it also improves team morale.", answer:"Not only", hint:"Inversion for double emphasis",explain:"'Not only... but also' with inversion = powerful emphasis."},
+          {sentence:"______ (What) drives our success is the quality of our people.", answer:"What", hint:"Cleft: 'What + verb + is...'",explain:"Cleft sentences with 'What' highlight the key element."},
+        ]},
+        {type:"listening",title:"Week 3 challenge",script:"🔊 'Turning now to our final point: what makes this proposal compelling is not simply the cost saving — and, not only does it reduce overheads, but it also creates a marginal but measurable improvement in staff satisfaction. I'd be happy to elaborate on the data if there are any questions.'",
+          q:"Which TWO things does the proposal achieve?",
+          opts:["Reduces costs AND improves satisfaction","Improves product quality AND reduces costs","Increases revenue AND reduces staff turnover","Reduces overheads AND improves customer ratings"],correct:0,
+          explain:"'Reduce overheads' (= costs) and 'improvement in staff satisfaction' are the two benefits mentioned."},
+        {type:"speaking",title:"Week 3 consolidation",prompt:"Give a 90-second mini presentation:\n\n'Why our company should invest in staff training next year'\n\nUse signposting, at least one inversion, and describe an imaginary trend.",
+          tips:["Open with a rhetorical question","Use: 'Not only does this...'","Signpost: 'Turning now to...' / 'To summarise...'"]},
+      ]},
+    ]
+  },
+  {
+    week:4, theme:"Advanced Language & Fluency",
+    days:[
+      {day:16,label:"Mon",name:"Idiomatic Business English",blocks:[
+        {type:"vocab",title:"Business idioms",items:[
+          {phrase:"Ahead of the curve",def:"More advanced than others; anticipating future trends.",ex:"Our R&D team has always been ahead of the curve."},
+          {phrase:"To cut corners",def:"To do something in a way that saves time but reduces quality.",ex:"We cannot afford to cut corners on safety procedures."},
+          {phrase:"The bottom line",def:"The most important factor; the final financial result.",ex:"The bottom line is: we need to increase revenue this quarter."},
+        ]},
+        {type:"grammar",title:"Advanced connectors",items:[
+          {sentence:"The project was completed on time. ______ (Nevertheless), quality issues emerged shortly after launch.", answer:"Nevertheless", hint:"Contrast connector: 'Nevertheless' = despite this",explain:"'Nevertheless' is a high-register connector meaning 'in spite of that' — more formal than 'but' or 'however'."},
+          {sentence:"______ (Consequently), the board decided to postpone the launch until further testing was complete.", answer:"Consequently", hint:"Result connector: 'Consequently' = as a result",explain:"'Consequently' shows a logical result — more formal than 'so'. Use in writing and formal speech."},
+        ]},
+        {type:"listening",title:"Idioms in context",script:"🔊 'Look, the bottom line here is that we've been cutting corners on quality control, and now we're paying the price. Our competitors are ahead of the curve on automation, and if we don't act now, we'll be left behind.'",
+          q:"What problem is the speaker describing?",
+          opts:["Financial losses from automation","Poor quality control causing competitive disadvantage","Staff shortages in quality control","A competitor stealing clients"],correct:1,
+          explain:"'Cutting corners on quality control' + competitors 'ahead of the curve' = quality problems leaving them behind competitors."},
+        {type:"speaking",title:"Idiom practice",prompt:"Use ALL THREE idioms from today in a short speech (60 seconds) about a business challenge.",
+          tips:["'The bottom line is that we need to...'","'We cannot afford to cut corners when it comes to...'","'To stay ahead of the curve, I would suggest...'"]},
+      ]},
+      {day:17,label:"Tue",name:"Complex Grammar",blocks:[
+        {type:"vocab",title:"Academic-professional vocabulary",items:[
+          {phrase:"Subsequent to",def:"After; following (very formal).",ex:"Subsequent to the merger, restructuring began immediately."},
+          {phrase:"In the interim",def:"In the meantime; during the intervening period.",ex:"In the interim, the deputy will assume full responsibilities."},
+          {phrase:"To spearhead",def:"To lead or initiate a campaign or project.",ex:"She was chosen to spearhead the digital transformation."},
+        ]},
+        {type:"grammar",title:"Advanced grammar structures",items:[
+          {sentence:"______ (Having reviewed) the proposal, the committee raised several concerns.", answer:"Having reviewed", hint:"Perfect participle clause: Having + past participle",explain:"'Having + past participle' creates a participle clause showing a completed action before the main one. Formal and concise."},
+          {sentence:"The report, ______ (which had been commissioned) six months earlier, was finally presented to the board.", answer:"which had been commissioned", hint:"Non-defining relative clause + past perfect passive",explain:"Non-defining relative clauses (with commas) add extra information without changing the main meaning. Very C1."},
+        ]},
+        {type:"listening",title:"Complex sentences",script:"🔊 'Having spearheaded the initiative for the past 18 months, and subsequent to the pilot programme's success, the team is now well-positioned to roll out the solution company-wide. In the interim, additional resources will be allocated to ensure a smooth transition.'",
+          q:"What happened BEFORE the company-wide rollout?",
+          opts:["Resources were allocated","A pilot programme succeeded","The team was restructured","The board approved the budget"],correct:1,
+          explain:"'Subsequent to the pilot programme's success' means the pilot succeeded first, then the wider rollout was planned."},
+        {type:"speaking",title:"Complex structures practice",prompt:"Describe a project or change at work using these structures:\n1. 'Having + past participle...'\n2. A non-defining relative clause\n3. 'Subsequent to...' or 'In the interim...'",
+          tips:["Example: 'Having completed the research phase, we identified three key areas...'","'The proposal, which had been in development for several months, was...'","'Subsequent to board approval, implementation will begin in January.'"]},
+      ]},
+      {day:18,label:"Wed",name:"Persuasive Language",blocks:[
+        {type:"vocab",title:"Persuasion vocabulary",items:[
+          {phrase:"Unequivocally",def:"In a way that leaves no doubt; clearly.",ex:"The evidence unequivocally supports our proposal."},
+          {phrase:"It stands to reason",def:"It is logical or obvious.",ex:"It stands to reason that investment now will yield returns later."},
+          {phrase:"Irrefutable",def:"Impossible to deny or disprove.",ex:"The case for change is irrefutable."},
+        ]},
+        {type:"grammar",title:"Persuasive structures",items:[
+          {sentence:"______ (Were we to) delay this decision, the consequences could be irreversible.", answer:"Were we to", hint:"Formal conditional inversion for persuasion",explain:"'Were we to + infinitive' is a powerful formal conditional used to emphasise the stakes of a decision."},
+          {sentence:"The data ______ (unequivocally demonstrate) that immediate action is required.", answer:"unequivocally demonstrates", hint:"Adverb + verb agreement: 'data' = singular here",explain:"'Unequivocally demonstrates' is a strong, clear statement. The adverb gives maximum impact in persuasive contexts."},
+        ]},
+        {type:"listening",title:"Persuasive speech",script:"🔊 'It stands to reason that if we fail to act now, our market position will be irrevocably weakened. The evidence is, quite frankly, irrefutable. Were we to delay this investment by even one quarter, we would be ceding ground to competitors who are already moving fast.'",
+          q:"What is the speaker's central argument?",
+          opts:["Competitors are already ahead","Immediate action is essential to protect market position","The investment is too risky","The data is not reliable"],correct:1,
+          explain:"'Fail to act now' + 'market position weakened' + 'delay... ceding ground' = act immediately or suffer consequences."},
+        {type:"speaking",title:"Persuasive pitch",prompt:"Persuade your manager to approve one of these:\n\n• A new team hire\n• A budget increase for a project\n• A change in working process",
+          tips:["Use: 'It stands to reason that...'","Use: 'Were we to delay this...'","Use: 'The evidence unequivocally demonstrates...'"]},
+      ]},
+      {day:19,label:"Thu",name:"Fluency & Register",blocks:[
+        {type:"vocab",title:"Register awareness",items:[
+          {phrase:"Ascertain",def:"To find out for certain; to establish.",ex:"We need to ascertain whether the figures are accurate."},
+          {phrase:"Disseminate",def:"To spread information widely.",ex:"The report will be disseminated to all department heads."},
+          {phrase:"Forthcoming",def:"About to happen; or (of a person) willing to give information.",ex:"The forthcoming merger will affect all departments."},
+        ]},
+        {type:"grammar",title:"Register transformation",items:[
+          {sentence:"We need to find out if the client is happy. → We need to ______ (ascertain) whether the client is satisfied.", answer:"ascertain", hint:"Formal equivalent: ascertain = find out",explain:"Register shift: 'find out' (neutral) → 'ascertain' (formal). 'happy' → 'satisfied'. These small changes transform register."},
+          {sentence:"We'll send it to everyone. → The report will be ______ (disseminated) to all relevant stakeholders.", answer:"disseminated", hint:"Formal/passive: disseminated = sent out to many",explain:"Passive voice + formal vocabulary = professional written English. 'Stakeholders' instead of 'everyone' = precise audience."},
+        ]},
+        {type:"listening",title:"Register contrast",script:"🔊 Version A: 'So we need to get everyone on board with this thing ASAP or it's going to fall apart.'\n\nVersion B: 'It is imperative that all stakeholders are aligned with this initiative at the earliest opportunity to ensure its successful implementation.'",
+          q:"Version B is more appropriate for a board presentation because:",
+          opts:["It is shorter","It uses passive voice and formal vocabulary throughout","It avoids technical language","It uses idioms effectively"],correct:1,
+          explain:"Version B uses: 'imperative', 'stakeholders', 'aligned', 'initiative', passive voice, and formal sentence structure — all markers of C1 professional register."},
+        {type:"speaking",title:"Register transformation",prompt:"Say these sentences in formal professional register:\n\n1. 'We need to check if the numbers are right.'\n2. 'Can you send this to everyone?'\n3. 'We should do this soon or it'll be a problem.'",
+          tips:["1 → 'We need to ascertain whether the figures are accurate.'","2 → 'Could you ensure this is disseminated to all relevant parties?'","3 → 'It is imperative that this is addressed in a timely manner to avoid potential complications.'"]},
+      ]},
+      {day:20,label:"Fri",name:"Final Review & Assessment",blocks:[
+        {type:"vocab",title:"Month review: key terms",items:[
+          {phrase:"Spearhead",def:"To lead an initiative.",ex:"She was chosen to spearhead the project."},
+          {phrase:"Irrefutable",def:"Impossible to deny.",ex:"The evidence is irrefutable."},
+          {phrase:"Ascertain",def:"To establish for certain.",ex:"We must ascertain the facts."},
+        ]},
+        {type:"grammar",title:"Final grammar challenge",items:[
+          {sentence:"______ (Having) considered all the options, the board voted unanimously to proceed.", answer:"Having", hint:"Perfect participle clause",explain:"'Having considered' = after considering. Participle clauses are a hallmark of C1 formal writing."},
+          {sentence:"______ (Were) the proposal to be rejected, we would need to rethink our entire approach.", answer:"Were", hint:"Subjunctive inversion: Were + subject + infinitive",explain:"'Were the proposal to be rejected' is formal conditional inversion — replaces 'If the proposal were rejected.'"},
+        ]},
+        {type:"listening",title:"Final listening challenge",script:"🔊 'Having spearheaded this initiative for the past year, I can say unequivocally that the results speak for themselves. The bottom line is this: were we to abandon this strategy now, we would be leaving irrefutable evidence of its success on the table. It stands to reason that we should continue — and indeed, accelerate — our investment.'",
+          q:"What is the speaker recommending?",
+          opts:["Stop the initiative","Reduce investment","Continue and increase investment","Conduct more research first"],correct:2,
+          explain:"'Continue — and indeed, accelerate — our investment' directly states the recommendation: keep going and invest more."},
+        {type:"speaking",title:"🎓 Final assessment",prompt:"Your C1 final challenge!\n\nDeliver a 2-minute presentation to your board on:\n\n'Why our company should adopt a hybrid working model'\n\nUse at least 5 advanced structures from the past month.",
+          tips:["Week 1: 'From my perspective... I'd argue that...'","Week 2: 'The data indicates... It is recommended that...'","Week 3: 'Not only does this... but it also... / What makes this compelling is...'","Week 4: 'Having considered the evidence... Were we to dismiss this... it stands to reason...'","🎉 You've completed your B2→C1 journey!"]},
+      ]},
+    ]
+  }
+];
+
+const PHRASES = [
+  {cat:"Meetings",items:[
+    {p:"To table an item",d:"Postpone discussing (UK) / Add to agenda (US)"},
+    {p:"To take the floor",d:"To start speaking formally"},
+    {p:"To reach a consensus",d:"To agree as a group"},
+    {p:"Let's circle back",d:"Return to this topic later"},
+    {p:"To action something",d:"To do / carry out a task"},
+  ]},
+  {cat:"Emails",items:[
+    {p:"I am writing with regard to",d:"Formal email opener"},
+    {p:"As per your request",d:"As you asked"},
+    {p:"Further to our conversation",d:"Following our previous discussion"},
+    {p:"I would be grateful if",d:"Polite formal request"},
+    {p:"Please do not hesitate to contact me",d:"Standard email closing"},
+  ]},
+  {cat:"Presentations",items:[
+    {p:"Turning now to...",d:"Signpost: moving to next point"},
+    {p:"As I mentioned earlier",d:"Reference back to previous point"},
+    {p:"To elaborate on",d:"To give more detail"},
+    {p:"To drive home a point",d:"To emphasise something clearly"},
+    {p:"That's a pertinent question",d:"That's a very relevant question"},
+  ]},
+  {cat:"Negotiation",items:[
+    {p:"A sticking point",d:"Issue blocking agreement"},
+    {p:"Mutually beneficial",d:"Good for both sides"},
+    {p:"To come to a compromise",d:"To agree on a middle ground"},
+    {p:"Is there any flexibility?",d:"Can you adjust your position?"},
+    {p:"Provided that",d:"On the condition that (formal if)"},
+  ]},
+  {cat:"Advanced",items:[
+    {p:"It stands to reason",d:"It is logical/obvious"},
+    {p:"Unequivocally",d:"Without any doubt"},
+    {p:"In the interim",d:"In the meantime"},
+    {p:"Subsequent to",d:"After / following"},
+    {p:"Notwithstanding",d:"Despite / in spite of"},
+  ]},
+];
+
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+function getSt(){return JSON.parse(localStorage.getItem('eng_plan')||'{}')}
+function saveSt(s){localStorage.setItem('eng_plan',JSON.stringify(s))}
+
+function isDone(day){return !!getSt()['d'+day]}
+function markDone(day){const s=getSt();s['d'+day]=1;saveSt(s)}
+function getScore(){const s=getSt();return{c:s.correct||0,a:s.answered||0}}
+function addScore(c,a){const s=getSt();s.correct=(s.correct||0)+c;s.answered=(s.answered||0)+a;saveSt(s)}
+function getStreak(){return getSt().streak||0}
+function updateStreak(){
+  const s=getSt();const today=new Date().toDateString();
+  if(s.lastDay!==today){
+    const yest=new Date(Date.now()-86400000).toDateString();
+    s.streak=s.lastDay===yest?(s.streak||0)+1:1;
+    s.lastDay=today;saveSt(s);
+  }
+}
+
+// ════════════════════════════════════════════
+// NAV
+// ════════════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs=['plan','session','phrasebook','progress'];
+  document.querySelectorAll('.tab')[tabs.indexOf(id)].classList.add('active');
+  if(id==='plan')renderPlan();
+  if(id==='phrasebook')renderPhrases();
+  if(id==='progress')renderProgress();
+}
+
+// ════════════════════════════════════════════
+// PLAN
+// ════════════════════════════════════════════
+function renderPlan(){
+  const el=document.getElementById('weekGrid');
+  el.innerHTML='';
+  PLAN.forEach(wk=>{
+    const div=document.createElement('div');
+    div.className='week-block';
+    const doneDays=wk.days.filter(d=>isDone(d.day)).length;
+    div.innerHTML=`<div class="week-title">Week ${wk.week} <span class="week-theme">· ${wk.theme}</span> <span style="margin-left:auto;font-size:.7rem;color:var(--muted)">${doneDays}/${wk.days.length}</span></div>`;
+    const dayDiv=document.createElement('div');dayDiv.className='day-row';
+    wk.days.forEach(d=>{
+      const done=isDone(d.day);
+      const row=document.createElement('div');
+      row.className='day-card'+(done?' done':'');
+      row.innerHTML=`<div class="day-dot${done?' done':''}">${done?'✓':d.day}</div><div class="day-info"><div class="day-name">${d.label} — ${d.name}</div><div class="day-sub">${d.blocks.map(b=>b.type).join(' · ')}</div></div><div class="day-time">30 min</div>`;
+      row.onclick=()=>startSession(d);
+      dayDiv.appendChild(row);
+    });
+    div.appendChild(dayDiv);
+    el.appendChild(div);
+  });
+}
+
+// ════════════════════════════════════════════
+// SESSION
+// ════════════════════════════════════════════
+let currentSession=null;
+let currentBlock=0;
+let blockAnswered=false;
+let sessionCorrect=0;
+let sessionTotal=0;
+
+function startSession(day){
+  currentSession=day;currentBlock=0;blockAnswered=false;sessionCorrect=0;sessionTotal=0;
+  showScreen('session');
+  document.getElementById('sessTitle').textContent=day.name;
+  document.getElementById('sessSubtitle').textContent='Week session · 30 min · '+day.blocks.length+' activities';
+  renderStepDots();
+  renderBlock();
+}
+
+function renderStepDots(){
+  const dots=document.getElementById('stepDots');
+  dots.innerHTML=currentSession.blocks.map((b,i)=>`<div class="step-dot ${i<currentBlock?'done':i===currentBlock?'active':''}"></div>`).join('');
+}
+
+function renderBlock(){
+  if(!currentSession){return}
+  if(currentBlock>=currentSession.blocks.length){renderSessionComplete();return}
+  renderStepDots();
+  const b=currentSession.blocks[currentBlock];
+  blockAnswered=false;
+  const c=document.getElementById('sessionContent');
+  if(b.type==='vocab')c.innerHTML=renderVocabBlock(b);
+  else if(b.type==='grammar')c.innerHTML=renderGrammarBlock(b);
+  else if(b.type==='listening')c.innerHTML=renderListeningBlock(b);
+  else if(b.type==='speaking')c.innerHTML=renderSpeakingBlock(b);
+  if(b.type==='grammar'){
+    document.getElementById('gramCheck').onclick=checkGramBlock;
+  }
+}
+
+function tag(type){
+  const map={vocab:'tag-vocab 📖 Vocabulary',grammar:'tag-grammar ✏️ Grammar',listening:'tag-listening 🔊 Listening',speaking:'tag-speaking 🗣️ Speaking'};
+  const v=map[type]||type;const parts=v.split(' ');
+  return`<span class="block-tag ${parts[0]}">${parts.slice(1).join(' ')}</span>`;
+}
+
+function nav(label='Next activity →'){
+  return`<div class="session-nav"><button class="btn btn-primary" onclick="advanceBlock()">${label}</button></div>`;
+}
+
+function renderVocabBlock(b){
+  return`${tag('vocab')}<div class="card-label">${b.title}</div>${b.items.map(it=>`<div class="card"><div class="phrase-big">${it.phrase}</div><div class="phrase-def">${it.def}</div><div class="phrase-ex">"${it.ex}"</div></div>`).join('')}${nav()}`;
+}
+
+function renderGrammarBlock(b){
+  const item=b.items[0];
+  return`${tag('grammar')}<div class="card-label">${b.title}</div><div class="card"><div style="font-size:.9rem;line-height:1.7;margin-bottom:.75rem">${item.sentence}</div><input class="fill-input" id="gramInp" placeholder="Type your answer…" autocorrect="off" autocapitalize="none" spellcheck="false"><p style="font-size:.78rem;color:var(--muted);margin-top:.4rem">💡 ${item.hint}</p><div class="feedback" id="gramFb"></div><button class="btn btn-primary" id="gramCheck" style="margin-top:.6rem">Check ✓</button><button class="btn btn-outline" onclick="advanceBlock()" style="margin-top:.4rem">Skip →</button></div>`;
+}
+
+function checkGramBlock(){
+  if(blockAnswered)return;
+  const b=currentSession.blocks[currentBlock];
+  const item=b.items[0];
+  const val=document.getElementById('gramInp').value.trim().toLowerCase();
+  const ans=item.answer.toLowerCase();
+  const fb=document.getElementById('gramFb');
+  const inp=document.getElementById('gramInp');
+  blockAnswered=true;sessionTotal++;
+  if(val===ans){
+    inp.classList.add('correct');
+    fb.textContent='✓ Correct! '+item.explain;
+    fb.className='feedback ok show';
+    sessionCorrect++;addScore(1,1);
+  } else {
+    inp.classList.add('wrong');
+    fb.innerHTML=`✗ Answer: <strong>${item.answer}</strong>. ${item.explain}`;
+    fb.className='feedback bad show';addScore(0,1);
+  }
+  document.getElementById('gramCheck').textContent='Next activity →';
+  document.getElementById('gramCheck').onclick=advanceBlock;
+}
+
+function renderListeningBlock(b){
+  const optHtml=b.opts.map((o,i)=>`<button class="option" onclick="checkListen(this,${i},${b.correct},'${(b.explain||'').replace(/'/g,"\\'")}' )">${o}</button>`).join('');
+  return`${tag('listening')}<div class="card-label">${b.title}</div><div class="card"><div style="font-size:.9rem;line-height:1.7;color:#ccc;margin-bottom:.85rem;white-space:pre-line">${b.script}</div></div><div class="card"><div style="font-size:.92rem;font-weight:600;margin-bottom:.5rem">${b.q}</div><div class="options">${optHtml}</div><div class="feedback" id="lisFb"></div></div>`;
+}
+
+function checkListen(el,chosen,correct,explain){
+  if(blockAnswered)return;
+  blockAnswered=true;sessionTotal++;
+  document.querySelectorAll('.options .option').forEach(o=>o.classList.add('disabled'));
+  const fb=document.getElementById('lisFb');
+  if(chosen===correct){
+    el.classList.add('correct');
+    fb.textContent='✓ Correct! '+explain;
+    fb.className='feedback ok show';
+    sessionCorrect++;addScore(1,1);
+  } else {
+    el.classList.add('wrong');
+    document.querySelectorAll('.options .option')[correct].classList.add('correct');
+    fb.textContent='✗ '+explain;
+    fb.className='feedback bad show';addScore(0,1);
+  }
+  fb.innerHTML+='<br><br><button class="btn btn-primary" style="margin-top:.4rem" onclick="advanceBlock()">Next activity →</button>';
+}
+
+function renderSpeakingBlock(b){
+  const tips=b.tips.map(t=>`<div class="tip-item">💬 ${t}</div>`).join('');
+  return`${tag('speaking')}<div class="card-label">${b.title}</div><div class="card"><div class="speaking-prompt">${b.prompt}</div></div><div class="card"><div class="card-label">Useful phrases</div><div class="speaking-tips">${tips}</div></div>${nav(currentBlock===currentSession.blocks.length-1?'Complete session ✓':'Next activity →')}`;
+}
+
+function advanceBlock(){
+  currentBlock++;
+  if(currentBlock>=currentSession.blocks.length){renderSessionComplete();}
+  else{renderBlock();}
+}
+
+function renderSessionComplete(){
+  markDone(currentSession.day);
+  updateStreak();
+  const pct=sessionTotal>0?Math.round((sessionCorrect/sessionTotal)*100):100;
+  document.getElementById('sessTitle').textContent='Session complete! 🎉';
+  document.getElementById('sessSubtitle').textContent=`${currentSession.name} — done`;
+  document.getElementById('stepDots').innerHTML=currentSession.blocks.map(()=>`<div class="step-dot done"></div>`).join('');
+  document.getElementById('sessionContent').innerHTML=`
+    <div class="card" style="text-align:center;padding:1.5rem">
+      <div style="font-size:3rem;margin-bottom:.5rem">${pct>=80?'🏆':pct>=60?'👍':'📚'}</div>
+      <h2 style="margin-bottom:.3rem">${pct}% accuracy</h2>
+      <p style="color:var(--muted);margin-bottom:1rem">${sessionCorrect}/${sessionTotal} questions correct</p>
+      <p style="font-size:.85rem;color:#ccc">Day ${currentSession.day} of 20 complete. Keep it up!</p>
+    </div>
+    <button class="btn btn-primary" onclick="showScreen('plan')">Back to plan</button>
+    <button class="btn btn-outline" onclick="showScreen('progress')" style="margin-top:.5rem">View progress →</button>`;
+}
+
+// ════════════════════════════════════════════
+// PHRASEBOOK
+// ════════════════════════════════════════════
+let activeFilter='All';
+function renderPhrases(){
+  const cats=['All',...PHRASES.map(p=>p.cat)];
+  document.getElementById('phraseFilters').innerHTML=cats.map(c=>`<button class="pill" onclick="filterPhrases('${c}')" style="${c===activeFilter?'background:var(--accent);color:#fff;border-color:var(--accent)':''}">${c}</button>`).join('');
+  const list=document.getElementById('phraseList');
+  list.innerHTML='';
+  PHRASES.forEach(cat=>{
+    if(activeFilter!=='All'&&activeFilter!==cat.cat)return;
+    const div=document.createElement('div');
+    div.innerHTML=`<p class="section-label">${cat.cat}</p>`;
+    cat.items.forEach(it=>{
+      const card=document.createElement('div');
+      card.className='card';
+      card.innerHTML=`<div class="phrase-big" style="font-size:.95rem">${it.p}</div><div class="phrase-context" style="margin-top:.2rem">${it.d}</div>`;
+      div.appendChild(card);
+    });
+    list.appendChild(div);
+  });
+}
+function filterPhrases(cat){activeFilter=cat;renderPhrases();}
+
+// ════════════════════════════════════════════
+// PROGRESS
+// ════════════════════════════════════════════
+function renderProgress(){
+  const done=PLAN.flatMap(w=>w.days).filter(d=>isDone(d.day)).length;
+  const total=20;
+  const pct=Math.round((done/total)*100);
+  const sc=getScore();
+  const acc=sc.a>0?Math.round((sc.c/sc.a)*100)+'%':'—';
+  document.getElementById('pDone').textContent=done;
+  document.getElementById('pStreak').textContent=getStreak();
+  document.getElementById('pAcc').textContent=acc;
+  document.getElementById('pBar').style.width=pct+'%';
+  document.getElementById('pPct').textContent=pct;
+  if(pct>=80)document.getElementById('levelBadge').textContent='C1 🎉';
+  else if(pct>=40)document.getElementById('levelBadge').textContent='B2+';
+
+  document.getElementById('weekProgress').innerHTML=PLAN.map(wk=>{
+    const d=wk.days.filter(dd=>isDone(dd.day)).length;
+    const p=Math.round((d/wk.days.length)*100);
+    return`<div style="margin-bottom:.75rem"><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem"><span>Week ${wk.week}: ${wk.theme}</span><span style="color:var(--muted)">${d}/${wk.days.length}</span></div><div class="bar-wrap"><div class="bar" style="width:${p}%"></div></div></div>`;
+  }).join('');
+
+  document.getElementById('skillBreakdown').innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:.5rem">
+      ${['Vocabulary','Grammar','Listening','Speaking'].map(s=>`<div style="display:flex;align-items:center;gap:.75rem"><span style="font-size:.82rem;min-width:90px;color:var(--muted)">${s}</span><div class="bar-wrap" style="flex:1;margin:0"><div class="bar" style="width:${done*5}%;background:${s==='Vocabulary'?'var(--accent)':s==='Grammar'?'var(--success)':s==='Listening'?'var(--warning)':'var(--danger)'}"></div></div></div>`).join('')}
+    </div>`;
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+renderPlan();
+</script>
+</body>
+</html>
